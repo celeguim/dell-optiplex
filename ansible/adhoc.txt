@@ -1,5 +1,5 @@
 # ping all
-ANSIBLE_CONFIG=ansible.cfg ansible all -m ping -i playbooks/inventory.yaml
+ANSIBLE_CONFIG=ansible.cfg ansible all -m ping -i inventory.yaml
 
 # check date/time
 ANSIBLE_CONFIG=ansible.cfg ansible all -i inventory.yaml -m ansible.builtin.shell --args 'hostname; date; df -kh'
@@ -37,8 +37,7 @@ ssh celeguim@192.168.3.125 sudo k3s kubectl get svc nginx
 
 # traefik
 ANSIBLE_CONFIG=ansible.cfg ansible-playbook -i inventory.yaml playbooks/install-traefik-ingress.yaml
-ssh celeguim@192.168.3.125 sudo k3s kubectl get svc traefik -n kube-system -o jsonpath={.status.loadBalancer.ingress[0].ip}
-
+ssh celeguim@192.168.3.125 sudo k3s kubectl get svc traefik -n kube-system -o jsonpath="{.status.loadBalancer.ingress[0].ip}"
 
 # ArgoCD
 ANSIBLE_CONFIG=ansible.cfg ansible-playbook -i inventory.yaml playbooks/install-argocd.yaml
@@ -52,6 +51,24 @@ sudo k3s kubectl scale deployment nginx   -n demo --replicas=3
 
 ssh celeguim@192.168.3.125 "sudo cat /etc/rancher/k3s/k3s.yaml"   > ~/.kube/dell-optiplex.yaml
 sed -i '' 's/127\.0\.0\.1/192.168.3.125/g' ~/.kube/dell-optiplex.yaml
+
+sudo k3s kubectl get nodes -o wide
+
+sudo k3s kubectl get storageclass
+
+sudo k3s kubectl get ingressclass
+
+sudo k3s kubectl get svc -n kube-system
+
+sudo k3s kubectl get applications -n argocd
+
+sudo k3s kubectl get pods -A
+
+sudo k3s kubectl get clusterissuers
+
+sudo k3s kubectl get crd | grep -E \
+  'sealedsecrets|servicemonitors|certificates'
+
 
 
 ------ Uninstall
