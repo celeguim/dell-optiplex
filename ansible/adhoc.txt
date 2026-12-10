@@ -1,5 +1,5 @@
 # ping all
-ANSIBLE_CONFIG=ansible.cfg ansible all -m ping -i inventory.yaml
+ANSIBLE_CONFIG=ansible.cfg ansible all -m ping -i playbooks/inventory.yaml
 
 # check date/time
 ANSIBLE_CONFIG=ansible.cfg ansible all -i inventory.yaml -m ansible.builtin.shell --args 'hostname; date; df -kh'
